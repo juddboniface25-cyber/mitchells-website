@@ -6,16 +6,20 @@
   and the teal of the lake in the same flyers. Display type is the tall
   condensed caps stamped across every flyer; the serif carries the ledes.
 
-  Leaf is the badge green and carries no text (2.6:1 on paper). Moss is the
+  Leaf is the badge green and carries no text on paper (2.6:1). Moss is the
   same hue darkened until it reads 5.4:1 on white, so it can carry buttons,
   links and small labels. Pick by text size, not by taste.
+
+  Shared with the marina next door (projects/mitchells-marina/site): every
+  class name both sites use is still here, so this file can replace that one
+  whole. Only --head is site-specific: it must match the header's height.
 */
 @theme {
   --color-paper: #fbf8ef;
   --color-cream: #f3ead6;
   --color-ink: #1b1f18;
   --color-ink-soft: #33382f;
-  --color-smoke: #6b6f64;
+  --color-smoke: #5f6358; /* 5.1:1 on cream, the darker of its two grounds */
   --color-line: #d9d3c2;
   --color-leaf: #86ac4a;
   --color-moss: #4e7523;
@@ -29,9 +33,41 @@
   --font-sans: var(--font-nunito), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/*
+  Shape: the tactile keycap system (.claude/rules/site-ui-shape.md), kept
+  tight so it sits with condensed type and hairlines. Radii go by role; a
+  nested corner is always derived from its parent, never picked.
+*/
+:root {
+  --r-key: 9px;
+  --r-key-sm: 5px;
+  --r-input: 7px;
+  --r-media: 8px;
+  --r-panel: 16px;
+
+  --mount-pad: 7px;
+  --panel-pad: clamp(1.25rem, 3vw, 2rem);
+
+  --key-hi: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --key-edge: inset 0 -3px 0 rgba(27, 31, 24, 0.13);
+  --key-drop: 0 1px 2px rgba(27, 31, 24, 0.14);
+
+  /* Sticky offsets: header, then the menu page's category bar. */
+  --head: 101px;
+  --menu-bar: 3.25rem;
+}
+@media (min-width: 640px) {
+  :root {
+    --head: 117px;
+    --menu-bar: 5.75rem;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 7rem;
+  scroll-padding-top: calc(var(--head) + 1rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
@@ -47,25 +83,55 @@ body {
   color: var(--color-ink);
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-moss);
+  outline-offset: 3px;
+}
+
 @layer components {
+  /* ── Layout ─────────────────────────────────────────────── */
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .wrap { padding-inline: 1.5rem; }
+  }
+  .band { padding-block: clamp(4rem, 8vw, 7rem); }
+
+  .on-ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .on-ink :focus-visible { outline-color: var(--color-leaf); }
+  .on-ink .eyebrow { color: rgba(251, 248, 239, 0.65); }
+
+  /* ── Type ───────────────────────────────────────────────── */
   /* Display caps, the flyer voice. */
   .display {
     font-family: var(--font-display);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.01em;
-    line-height: 0.92;
+    line-height: 0.96;
+    text-wrap: balance;
   }
+  .t-page { font-size: clamp(3.75rem, 11vw, 8.5rem); line-height: 0.88; }
+  .t-section { font-size: clamp(2.6rem, 5.4vw, 4.5rem); }
 
   .serif {
     font-family: var(--font-serif);
+    text-wrap: pretty;
   }
 
   .eyebrow {
     font-family: var(--font-sans);
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
     text-transform: uppercase;
     color: var(--color-smoke);
   }
@@ -86,16 +152,14 @@ body {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    height: 2px;
     background: currentColor;
   }
-  .rule2::before { top: 0; width: 100%; }
+  .rule2::before { top: 0; width: 100%; height: 2px; }
   .rule2::after {
-    top: 7px;
+    top: 5px;
     width: 55%;
-    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%);
-    height: 3px;
-    top: 6px;
+    height: 5px;
+    clip-path: polygon(0 35%, calc(100% - 8px) 35%, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, calc(100% - 8px) 65%, 0 65%);
   }
   .rule2.left::before,
   .rule2.left::after { left: 0; transform: none; }
@@ -108,7 +172,7 @@ body {
   }
   .leader .dots {
     flex: 1;
-    border-bottom: 1px dotted var(--color-line);
+    border-bottom: 1.5px dotted #b9b29d;
     transform: translateY(-0.3em);
     min-width: 1rem;
   }
@@ -119,27 +183,199 @@ body {
     align-items: center;
     justify-content: center;
     font-family: var(--font-sans);
-    font-size: 0.6rem;
+    font-size: 0.65rem;
     font-weight: 800;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
     text-transform: uppercase;
     color: var(--color-coral-deep);
     border: 1.5px solid var(--color-coral);
-    border-radius: 999px;
-    padding: 0.15rem 0.55rem;
-    transform: rotate(-6deg);
+    border-radius: var(--r-key-sm);
+    padding: 0.15rem 0.45rem;
+    transform: rotate(-4deg);
     white-space: nowrap;
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -0.15'/%3E%3C/filter%3E%3Crect width='120' height='40' fill='white' filter='url(%23n)'/%3E%3C/svg%3E");
-    mask-size: cover;
   }
   .stamp.green {
-    color: var(--color-moss);
+    color: var(--color-moss-deep);
     border-color: var(--color-leaf);
     background: #eef4df;
-    transform: rotate(4deg);
+    transform: rotate(3deg);
   }
 
-  /* Marquee for the "made here" band. */
+  /* ── Surfaces ───────────────────────────────────────────── */
+  /* A photo with a hairline drawn over its own edge. */
+  .frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-cream);
+    border-radius: var(--r-media);
+  }
+  .frame img { object-fit: cover; }
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(27, 31, 24, 0.22);
+    pointer-events: none;
+  }
+
+  /* A frame set in a paper mat. Outer radius = inner + mat + border. */
+  .mount {
+    padding: var(--mount-pad);
+    border: 1px solid var(--color-ink);
+    border-radius: calc(var(--r-media) + var(--mount-pad) + 1px);
+    background: #fffdf7;
+    box-shadow: var(--key-edge), 0 12px 28px -20px rgba(27, 31, 24, 0.5);
+    /* the bottom edge is drawn inside the mat, so give the photo room */
+    padding-bottom: calc(var(--mount-pad) + 3px);
+  }
+
+  .panel {
+    padding: var(--panel-pad);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--r-panel);
+    background: #fffdf7;
+    box-shadow: var(--key-hi), var(--key-edge);
+  }
+  .panel.on-ink {
+    background: var(--color-ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  /* Map or photo filling a panel edge to edge: same mat, same maths. */
+  .panel.tight {
+    --panel-pad: 8px;
+  }
+  .panel.tight > .inset {
+    overflow: hidden;
+    border-radius: calc(var(--r-panel) - var(--panel-pad) - 1px);
+  }
+
+  /* Cells divided by a single hairline, like a ruled ledger. */
+  .ledger {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--r-panel);
+    background: var(--color-ink);
+  }
+
+  /* Paper texture, faint. */
+  .grain {
+    background-image: radial-gradient(rgba(27, 31, 24, 0.04) 1px, transparent 1px);
+    background-size: 6px 6px;
+  }
+
+  /* ── Links and keys ─────────────────────────────────────── */
+  /* Inline link: a faint rule at rest, a full one drawn over it on hover. */
+  a.underline-run {
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(color-mix(in srgb, currentColor 38%, transparent), color-mix(in srgb, currentColor 38%, transparent));
+    background-size: 0% 1.5px, 100% 1.5px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.25s ease-out;
+  }
+  a.underline-run:hover,
+  a.underline-run:focus-visible {
+    background-size: 100% 1.5px, 100% 1.5px;
+  }
+
+  /* Standalone link: 44px tall, underline sits under the words. */
+  .nav-link {
+    --px: 0px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--px);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--px);
+    bottom: 0.65rem;
+    height: 2px;
+    background: var(--color-leaf);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.22s ease-out;
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+  /* Keycap: lit top edge, heavy bottom edge, sinks when pressed. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0.7rem clamp(0.75rem, 3vw, 1.25rem) 0.8rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    background: #fffdf7;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--r-key);
+    box-shadow: var(--key-hi), var(--key-edge), var(--key-drop);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.16s ease-out, color 0.16s ease-out, box-shadow 0.12s ease-out, transform 0.12s ease-out;
+  }
+  .btn:hover { background: var(--color-cream); }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: inset 0 2px 3px rgba(27, 31, 24, 0.2);
+  }
+
+  .btn.solid,
+  .btn.red {
+    --key-hi: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    --key-edge: inset 0 -3px 0 rgba(0, 0, 0, 0.24);
+  }
+  .btn.solid { background: var(--color-moss); border-color: var(--color-moss-deep); color: #fff; }
+  .btn.solid:hover { background: var(--color-moss-deep); }
+  .btn.red { background: var(--color-coral-deep); border-color: #8d252a; color: #fff; }
+  .btn.red:hover { background: #a02c32; }
+
+  .on-ink .btn:not(.solid, .red) {
+    --key-hi: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    --key-edge: inset 0 -3px 0 rgba(0, 0, 0, 0.4);
+    color: var(--color-paper);
+    background: var(--color-ink-soft);
+    border-color: rgba(251, 248, 239, 0.4);
+  }
+  .on-ink .btn:not(.solid, .red):hover { background: #454b3f; }
+
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .field {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.6rem 0.8rem;
+    font-size: 1rem; /* under 16px, iOS zooms the page on focus */
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    background: #fffdf7;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--r-input);
+    box-shadow: inset 0 2px 2px rgba(27, 31, 24, 0.07);
+  }
+  .field::placeholder { color: var(--color-smoke); }
+  .field:focus-visible { outline-offset: 1px; }
+  .field:disabled { background: var(--color-cream); color: var(--color-smoke); cursor: not-allowed; }
+
+  /* ── Motion ─────────────────────────────────────────────── */
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
@@ -153,10 +389,11 @@ body {
     animation: marquee 70s linear infinite;
   }
   .marquee:hover > div { animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce) {
-    .marquee > div { animation: none; }
-  }
 
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
   /* Scroll reveal: visible by default, animated only where the browser can. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -167,68 +404,75 @@ body {
       }
     }
   }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: none; }
-  }
-
-  /* Paper texture, faint. */
-  .grain {
-    background-image: radial-gradient(rgba(27, 31, 24, 0.04) 1px, transparent 1px);
-    background-size: 6px 6px;
-  }
-
-  /* Photo frame with the ink border. */
-  .frame {
-    position: relative;
-    overflow: hidden;
-    background: var(--color-cream);
-  }
-  .frame img {
-    object-fit: cover;
-  }
-
-  a.underline-run {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1.5px;
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    transition: background-size 0.25s ease;
-  }
-  a.underline-run:hover,
-  a.underline-run:focus-visible {
-    background-size: 100% 1.5px;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    font-family: var(--font-sans);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-size: 0.78rem;
-    padding: 0.85rem 1.35rem;
-    border: 1.5px solid var(--color-ink);
-    color: var(--color-ink);
-    background: transparent;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
-  }
-  .btn:hover,
-  .btn:focus-visible { background: var(--color-ink); color: var(--color-paper); }
-  .btn.solid { background: var(--color-moss); border-color: var(--color-moss); color: #fff; }
-  .btn.solid:hover,
-  .btn.solid:focus-visible { background: var(--color-ink); border-color: var(--color-ink); }
-  .btn.red { border-color: var(--color-coral-deep); color: var(--color-coral-deep); }
-  .btn.red:hover,
-  .btn.red:focus-visible { background: var(--color-coral-deep); border-color: var(--color-coral-deep); color: #fff; }
-  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-moss);
-  outline-offset: 3px;
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee > div { animation: none; }
+  *,
+  *::before,
+  *::after { transition-duration: 0.01ms !important; }
+  .btn:active { transform: none; }
+}
+
+/*
+  Squircles where the browser has them (Chromium). A superellipse reads
+  tighter than an arc, so the radii step up about 1.4x; the derived corners
+  follow. Safari and Firefox keep the plain radii above.
+*/
+@supports (corner-shape: squircle) {
+  :root {
+    --r-key: 13px;
+    --r-key-sm: 7px;
+    --r-input: 10px;
+    --r-media: 12px;
+    --r-panel: 22px;
+  }
+  .btn,
+  .field,
+  .stamp,
+  .frame,
+  .frame::after,
+  .mount,
+  .panel,
+  .panel.tight > .inset,
+  .ledger { corner-shape: squircle; }
+}
+
+/*
+  Print. Written for /menu: two columns of plain black type, no photos, no
+  chrome. Unlayered on purpose, so it outranks the utilities in the markup.
+*/
+@media print {
+  @page { margin: 12mm; }
+  body { background: #fff; color: #000; }
+  .reveal { animation: none !important; }
+  .grain { background-image: none; }
+
+  .menu-sheet {
+    columns: 2;
+    column-gap: 9mm;
+    font-size: 8.5pt;
+    line-height: 1.3;
+  }
+  .menu-sheet * { color: #000 !important; }
+  .menu-sheet > section { background: none; border: 0; }
+  .menu-sheet .wrap { max-width: none; padding: 0; }
+  .menu-sheet .menu-group { display: block; }
+  .menu-sheet h2 { font-size: 17pt; margin-top: 5mm; border-bottom: 1.5pt solid #000; padding-bottom: 1mm; }
+  .menu-sheet > section:first-child h2 { margin-top: 0; }
+  .menu-sheet h3 { font-size: 12.5pt; margin-top: 3.5mm; }
+  .menu-sheet h2,
+  .menu-sheet h3 { break-after: avoid; }
+  .menu-sheet p { font-size: 8pt; margin-top: 0.5mm; line-height: 1.35; }
+  .menu-sheet ul,
+  .menu-sheet table { margin-top: 1mm; columns: auto; }
+  .menu-sheet li,
+  .menu-sheet tr { break-inside: avoid; padding-block: 0.8mm; border: 0; }
+  .menu-sheet th.display,
+  .menu-sheet td.display,
+  .menu-sheet li.display,
+  .menu-sheet .leader .display { font-size: 10pt; padding-block: 0.4mm; }
+  .menu-sheet .dots { border-color: #777; }
+  .menu-sheet .stamp { font-size: 5.5pt; padding: 0 1mm; border: 0.5pt solid #000; background: none; transform: none; }
 }

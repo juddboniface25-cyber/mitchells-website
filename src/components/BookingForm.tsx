@@ -20,9 +20,8 @@ const topics = [
   "Something else",
 ];
 
-const field =
-  "w-full bg-paper border border-ink px-3 py-2.5 text-sm placeholder:text-smoke/70 focus:border-moss disabled:bg-cream disabled:text-smoke disabled:cursor-not-allowed";
-const label = "grid gap-1 text-xs font-bold tracking-[0.12em] uppercase";
+const field = "field";
+const label = "grid content-start gap-1.5 text-sm font-bold";
 
 export default function BookingForm() {
   const configured = restaurant.bookingEmail !== "";
@@ -52,7 +51,7 @@ export default function BookingForm() {
   return (
     <div>
       {!configured && (
-        <p role="status" className="mb-5 border border-coral bg-cream px-4 py-3 text-sm text-coral-deep">
+        <p role="status" className="mb-5 rounded-[var(--r-input)] border border-coral bg-cream px-4 py-3 text-sm text-coral-deep">
           <strong className="font-bold">This form isn&rsquo;t live yet.</strong> Until the booking inbox is set up,
           call{" "}
           <a href={restaurant.phoneHref} className="underline">{restaurant.phoneDisplay}</a> or message the page on{" "}
@@ -60,7 +59,7 @@ export default function BookingForm() {
         </p>
       )}
       <form
-        className="border border-ink bg-cream p-6 grid gap-4 sm:grid-cols-2"
+        className="panel grid gap-5 sm:grid-cols-2"
         onSubmit={(e) => {
           e.preventDefault();
           window.location.href = href;
@@ -72,7 +71,7 @@ export default function BookingForm() {
           <input className={field} value={name} onChange={(e) => setName(e.target.value)} required disabled={!configured} autoComplete="name" />
         </label>
         <label className={label}>
-          Act or band <span className="normal-case tracking-normal text-smoke">(if any)</span>
+          <span>Act or band <span className="font-normal text-smoke">(if any)</span></span>
           <input className={field} value={act} onChange={(e) => setAct(e.target.value)} disabled={!configured} />
         </label>
         <label className={label}>
@@ -86,7 +85,7 @@ export default function BookingForm() {
           </select>
         </label>
         <label className={`${label} sm:col-span-2`}>
-          When <span className="normal-case tracking-normal text-smoke">(optional)</span>
+          <span>When <span className="font-normal text-smoke">(optional)</span></span>
           <input className={field} value={when} onChange={(e) => setWhen(e.target.value)} disabled={!configured} placeholder="Any Friday in June, around 6" />
         </label>
         <label className={`${label} sm:col-span-2`}>

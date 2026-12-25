@@ -30,7 +30,7 @@ export const restaurant = {
     "https://maps.google.com/?q=3553+Trading+Post+Rd,+Huddleston,+VA+24104",
   mapsEmbed:
     "https://www.google.com/maps?q=3553+Trading+Post+Rd,+Huddleston,+VA+24104&z=15&output=embed",
-  marinaUrl: "http://www.mitchellspoint.com",
+  marinaUrl: "https://mitchells-marina.vercel.app",
   rentalsUrl: "https://smlboatrentals.com",
   // Destination for the booking / inquiry form. The form composes a mailto:
   // (no backend, no secrets) so this one string is the whole configuration.

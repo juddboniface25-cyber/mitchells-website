@@ -56,11 +56,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${oswald.variable} ${lora.variable} ${nunito.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${oswald.variable} ${lora.variable} ${nunito.variable}`}>
       <body className="min-h-dvh flex flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:top-3 focus:left-3 focus:px-4 focus:py-2 focus:bg-paper focus:text-ink focus:border focus:border-ink"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:top-3 focus:left-3 focus:px-4 focus:py-3 focus:bg-paper focus:text-ink focus:border focus:border-ink focus:rounded-[var(--r-key)]"
         >
           Skip to content
         </a>

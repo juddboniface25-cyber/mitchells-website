@@ -58,7 +58,8 @@ export default function OpenNow({ compact = false }: { compact?: boolean }) {
   }, []);
 
   if (!status) {
-    return compact ? <span aria-hidden="true">&nbsp;</span> : null;
+    // Holds the line's height so nothing below it jumps on load.
+    return compact ? <span aria-hidden="true">&nbsp;</span> : <p aria-hidden="true" className="text-sm">&nbsp;</p>;
   }
 
   const dot = (
